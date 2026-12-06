@@ -20,6 +20,10 @@
   .verse{max-width:22em;font-size:clamp(1.5rem,3.6vw,3.2rem);line-height:1.4;font-weight:500;text-shadow:0 2px 24px rgba(0,0,0,.7);
     transform:translateY(12px);transition:transform 1.2s ease}
   .slide.active .verse{transform:none}
+  .song-title{font-family:'Cinzel',serif;font-size:min(2.4vw,4vh);letter-spacing:.2em;color:var(--accent);text-transform:uppercase;margin-bottom:min(3vh,2rem);text-shadow:0 2px 12px rgba(0,0,0,.8)}
+  .lyrics{max-width:34em;font-size:min(3vw,4.6vh);line-height:1.4;font-weight:500;font-style:normal;text-shadow:0 2px 24px rgba(0,0,0,.7);
+    transform:translateY(12px);transition:transform 1.2s ease}
+  .slide.active .lyrics{transform:none}
   .ref{margin-top:2.2rem;font-family:'Cinzel',serif;font-size:clamp(.9rem,1.5vw,1.3rem);letter-spacing:.25em;color:var(--accent);text-transform:uppercase;text-shadow:0 2px 12px rgba(0,0,0,.8)}
   #dots{position:fixed;bottom:4vh;left:0;right:0;z-index:3;display:flex;justify-content:center;gap:.8rem;pointer-events:none}
   #dots i{width:.6rem;height:.6rem;border-radius:50%;background:rgba(255,248,236,.35);transition:background .4s,transform .4s}
@@ -37,8 +41,31 @@
 </section>
 
 <section class="slide">
+  <h2 class="song-title">Hark! The Herald Angels Sing</h2>
+  <p class="lyrics">Hark! the herald angels sing,<br>
+  “Glory to the newborn King:<br>
+  peace on earth, and mercy mild,<br>
+  God and sinners reconciled!”<br>
+  Joyful, all ye nations, rise, join the triumph of the skies;<br>
+  with angelic hosts proclaim,<br>
+  “Christ is born in Bethlehem!”<br>
+  Hark! the herald angels sing,<br>
+  “Glory to the newborn King”</p>
+</section>
+
+<section class="slide">
   <p class="verse">For to us a child is born, to us a son is given, and the government will be on his shoulders. And he will be called Wonderful Counselor, Mighty God, Everlasting Father, Prince of Peace.</p>
   <p class="ref">Isaiah 9:6</p>
+</section>
+
+<section class="slide">
+  <h2 class="song-title">The First Noel</h2>
+  <p class="lyrics">The First Noel the angel did say<br>
+  Was to certain poor shepherds in fields as they lay;<br>
+  In fields as they lay, keeping their sheep,<br>
+  On a cold winter's night that was so deep.<br>
+  Noel, Noel, Noel, Noel,<br>
+  Born is the King of Israel.</p>
 </section>
 
 <section class="slide">
@@ -46,12 +73,23 @@
   <p class="ref">Luke 1:30-31</p>
 </section>
 
-<div id="dots"><i class="on"></i><i></i><i></i></div>
+<section class="slide">
+  <h2 class="song-title">Go, tell it on the mountain</h2>
+  <p class="lyrics">Go, tell it on the mountain,<br>
+  Over the hills and everywhere.<br>
+  Go, tell it on the mountain<br>
+  That Jesus Christ is born.</p>
+</section>
+
+<div id="dots"></div>
 
 <script>
 (function(){
   var slides = document.querySelectorAll('.slide');
-  var dots = document.querySelectorAll('#dots i');
+  var dotBox = document.getElementById('dots');
+  slides.forEach(function(){ dotBox.appendChild(document.createElement('i')); });
+  var dots = dotBox.querySelectorAll('i');
+  dots[0].classList.add('on');
   var video = document.getElementById('bg');
   var i = 0;
 
