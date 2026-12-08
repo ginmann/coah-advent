@@ -20,6 +20,7 @@
   .verse{max-width:22em;font-size:clamp(1.5rem,3.6vw,3.2rem);line-height:1.4;font-weight:500;text-shadow:0 2px 24px rgba(0,0,0,.7);
     transform:translateY(12px);transition:transform 1.2s ease}
   .slide.active .verse{transform:none}
+  .verse.long{max-width:30em;font-size:clamp(1.1rem,min(2.8vw,4.2vh),2.6rem);line-height:1.38}
   .song-title{font-family:'Cinzel',serif;font-size:min(2.4vw,4vh);letter-spacing:.2em;color:var(--accent);text-transform:uppercase;margin-bottom:min(3vh,2rem);text-shadow:0 2px 12px rgba(0,0,0,.8)}
   .lyrics{max-width:34em;font-size:min(3vw,4.6vh);line-height:1.4;font-weight:500;font-style:normal;text-shadow:0 2px 24px rgba(0,0,0,.7);
     transform:translateY(12px);transition:transform 1.2s ease}
@@ -81,6 +82,43 @@
   That Jesus Christ is born.</p>
 </section>
 
+<section class="slide">
+  <p class="verse">“The virgin will conceive and give birth to a son, and they will call him Immanuel”<br>(which means “God with us”).</p>
+  <p class="ref">Matthew 1:23</p>
+</section>
+
+<section class="slide">
+  <h2 class="song-title">O Come, O Come Emmanuel</h2>
+  <p class="lyrics">O come, O come, Emmanuel<br>
+  And ransom captive Israel<br>
+  That mourns in lonely exile here<br>
+  Until the Son of God appear<br>
+  <br>
+  Rejoice! Rejoice! Emmanuel<br>
+  Shall come to thee, O Israel</p>
+</section>
+
+<section class="slide">
+  <p class="verse">While they were there, the time came for the baby to be born, and she gave birth to her firstborn, a son. She wrapped him in cloths and placed him in a manger, because there was no guest room available for them.</p>
+  <p class="ref">Luke 2:6-7</p>
+</section>
+
+<section class="slide">
+  <h2 class="song-title">O Come All Ye Faithful</h2>
+  <p class="lyrics">O come, all ye faithful, joyful and triumphant!<br>
+  O come ye, O come ye to Bethlehem;<br>
+  Come and behold Him born the King of angels:<br>
+  O come, let us adore Him,<br>
+  O come, let us adore Him,<br>
+  O come, let us adore Him,<br>
+  Christ the Lord.</p>
+</section>
+
+<section class="slide">
+  <p class="verse long">And there were shepherds living out in the fields nearby, keeping watch over their flocks at night. An angel of the Lord appeared to them, and the glory of the Lord shone around them, and they were terrified. But the angel said to them, “Do not be afraid. I bring you good news that will cause great joy for all the people. Today in the town of David a Savior has been born to you; he is the Messiah, the Lord. This will be a sign to you: You will find a baby wrapped in cloths and lying in a manger.”</p>
+  <p class="ref">Luke 2:8-12</p>
+</section>
+
 <div id="dots"></div>
 
 <script>
@@ -100,12 +138,28 @@
   }
   function startVideo(){ var p = video.play(); if (p && p.catch) p.catch(function(){}); }
 
-  document.addEventListener('click', function(){ startVideo(); show(i + 1); });
+  var lastSwipe = 0, sx = 0, sy = 0;
+  document.addEventListener('click', function(){
+    if (Date.now() - lastSwipe < 500) return;   // ignore the click a swipe can generate
+    startVideo(); show(i + 1);
+  });
+  // Swipe: left = next slide, right = previous slide
+  document.addEventListener('touchstart', function(e){
+    var t = e.changedTouches[0]; sx = t.clientX; sy = t.clientY;
+  }, {passive:true});
+  document.addEventListener('touchend', function(e){
+    var t = e.changedTouches[0], dx = t.clientX - sx, dy = t.clientY - sy;
+    if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy) * 1.5){
+      lastSwipe = Date.now(); startVideo();
+      show(dx < 0 ? i + 1 : i - 1);
+    }
+  }, {passive:true});
   document.addEventListener('keydown', function(e){
     if (e.key === 'ArrowRight' || e.key === ' ' || e.key === 'Enter' || e.key === 'PageDown'){ e.preventDefault(); show(i + 1); }
     else if (e.key === 'ArrowLeft' || e.key === 'PageUp'){ e.preventDefault(); show(i - 1); }
   });
   startVideo();
+  try { window.focus(); } catch(e){}   // so arrow keys work without clicking first
 })();
 </script>
 </body>
